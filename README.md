@@ -47,6 +47,26 @@ Welcome to the **SkyReels V3** repository! This is the official release of our f
 
 The demos above showcase videos generated using our SkyReels-V3 unified multimodal in-context learning framework.
 
+## 🌐 Web Studio + API server
+
+This repo includes [`api_server.py`](api_server.py) — a lightweight FastAPI server that wraps
+the V3 pipelines (Reference-to-Video, Video Extension, Shot-Switching, Talking Avatar) behind
+a simple async REST API (submit a job, poll progress, download the mp4). It speaks the same
+capability-driven contract as the SkyReels-V2 API server, so the **SkyReels Studio** web
+front-end (in the [SkyReels-V2 repo](https://github.com/jonattdat/SkyReels-V2/tree/main/web),
+deployable to Vercel) can drive V3 as well as V2 — the UI renders its controls from the
+backend's `/api/models` response.
+
+```bash
+# GPU host — serve the V3 models over HTTP
+pip install -r requirements.txt requirements-api.txt
+python api_server.py                     # or: SKYREELS_MOCK=1 python api_server.py (no GPU)
+```
+
+Then set the studio's `SKYREELS_API_URL` (and optional `SKYREELS_API_KEY`) to this server.
+Endpoints: `GET /health`, `GET /api/models`, `POST /api/generate`, `GET /api/jobs/{id}`,
+`GET /api/jobs/{id}/video`.
+
 ## 🚀 Quickstart
 
 ### ⚙️ Installation
